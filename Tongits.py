@@ -49,21 +49,30 @@ def playTongits(numPlayers, numCards):
                 print("Discard pile is empty")
             elif len(discardPile) > 0:
                 print(f"Discard pile: {discardPile[-1]}")
+                print(f"{player}'s hand: {game.hand[player]}")
             if len(game.hand[player]) == 0:
                 play = False
                 print(f"{player} wins!") 
             elif len(game.hand[player]) > 0:
+                pickUp = input("Would you like to pick up from the discard pile? ")
+                print(pickUp)
+                if pickUp == "Yes":
+                    game.hand[player].append(discardPile.pop(-1))
+                elif pickUp == "No":
+                    game.hand[player].append(game.deck.pop(-1))
                 print(f"{player}'s hand: {game.hand[player]}")
                 def houseCheck():
+                    count = 0
                     houseCheck = input("Do you have a house? ")
                     print(houseCheck)
                     if houseCheck == "Yes":
+                        count += 1
                         playerHouse = (input(f"{player}, what cards would you like to put down? "))
                         print(playerHouse)
                         for card in playerHouse.split(','):
                             if card in game.hand[player]:
                                 game.hand[player].pop(game.hand[player].index(card))
-                                house[player] = playerHouse.split(', ')
+                                house[count] = playerHouse.split(', ')
                         return house
                     elif houseCheck == "No":
                         return "{player} has no house".format(player=player)
@@ -77,14 +86,14 @@ def playTongits(numPlayers, numCards):
                         print(houseAdd)
                         for card in playerAdd.split(', '):
                             if card in game.hand[player]:
-                                game.hand[player].pop(game.hand[player].index(card))
+                                game.hand[player].pop(card)
                                 house[houseAdd].append(card)
                         return house
                     elif addCheck == "No":
                         return "{player} has no cards to add".format(player=player)
                 print(houseCheck())
                 print(addToHouse())
-                pickUp = game.deck.pop(game.deck[-1])
+                print(f"{player}'s hand: {game.hand[player]}")
                 cardPlayed = input(f"{player}, what card would you like to play? ")
                 discardPile.append(game.hand[player].pop(game.hand[player].index(cardPlayed)))
                 print(f"{player} played {cardPlayed} \nDiscard pile: {discardPile}")
