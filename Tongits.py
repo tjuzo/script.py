@@ -34,9 +34,9 @@ def startGame(numPlayers, numCards):
     newGame.deal_cards(numCards)
     return newGame
 
-# Function that creates a for loop to input card played by current player and append it to the discard pile
-# Parameter: game -> object (Instance of Deck class)
-# Return val: discardPile -> list
+# Function that creates a new game. It includes the game logic, and will add a specified number of players and deal a specified number of cards to each player. It then uses a for loop with a condition to run through the game logic until the condition is met and the game is finished.
+# Parameter: numPlayers -> # of players, numCards -> # of cards
+# Return val: discardPile -> list, house -> dict, playerHand -> dict, strings
 def playTongits(numPlayers, numCards):
     game = startGame(numPlayers, numCards)
     discardPile = []
@@ -61,6 +61,8 @@ def playTongits(numPlayers, numCards):
                 elif pickUp == "No":
                     game.hand[player].append(game.deck.pop(-1))
                 print(f"{player}'s hand: {game.hand[player]}")
+# Function to check for a house in players hand, or if a player can add to a house
+# Return val: strings, house -> dict, playerHand -> dict
                 def houseCheck():
                     count = 0
                     houseCheck = input("Do you have a house? ")
@@ -69,34 +71,32 @@ def playTongits(numPlayers, numCards):
                         count += 1
                         playerHouse = (input(f"{player}, what cards would you like to put down? "))
                         print(playerHouse)
-                        for card in playerHouse.split(','):
+                        for card in playerHouse.split(', '):
                             if card in game.hand[player]:
                                 game.hand[player].pop(game.hand[player].index(card))
                                 house[count] = playerHouse.split(', ')
                         return house
                     elif houseCheck == "No":
-                        return "{player} has no house".format(player=player)
-                def addToHouse():
-                    addCheck = input("Can you add to a house? ")
-                    print(addCheck)
-                    if addCheck == "Yes":
-                        playerAdd = input("What cards would you like to add?  ")
-                        houseAdd = input("What house would you like to add to? ")
-                        print(playerAdd)
-                        print(houseAdd)
-                        for card in playerAdd.split(', '):
-                            if card in game.hand[player]:
-                                game.hand[player].pop(card)
-                                house[houseAdd].append(card)
+                        print("{player} doesn't have a house".format(player=player))
+                        addCheck = input("Can you add to a house? ")
+                        print(addCheck)
+                        if addCheck == "Yes":
+                            playerAdd = input("What cards would you like to add?  ")
+                            houseAdd = input("What house would you like to add to? ")
+                            print(playerAdd)
+                            print(houseAdd)
+                            for card in playerAdd.split(', '):
+                                if card in game.hand[player]:
+                                    game.hand[player].pop(card)
+                                    house[houseAdd].append(card)
                         return house
                     elif addCheck == "No":
                         return "{player} has no cards to add".format(player=player)
                 print(houseCheck())
-                print(addToHouse())
                 print(f"{player}'s hand: {game.hand[player]}")
                 cardPlayed = input(f"{player}, what card would you like to play? ")
                 discardPile.append(game.hand[player].pop(game.hand[player].index(cardPlayed)))
-                print(f"{player} played {cardPlayed} \nDiscard pile: {discardPile}")
+                print(f"{player} played {cardPlayed}")
                 
         
 # Testing methods
